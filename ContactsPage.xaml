@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MVVMARC.Views.ContactsPage">
+
+    <VerticalStackLayout Padding="20" Spacing="12">
+
+        <Label Text="Contacts" FontSize="24" FontAttributes="Bold" />
+
+        <CollectionView ItemsSource="{Binding Contacts}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="10" ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Name}" FontAttributes="Bold" />
+                            <Label Text="{Binding Email}" TextColor="Gray" />
+                        </VerticalStackLayout>
+
+                        <Button Grid.Column="1"
+                                Text="View"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.SelectContactCommand}"
+                                CommandParameter="{Binding .}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="Add New Contact" Command="{Binding AddNewContactCommand}" />
+    </VerticalStackLayout>
+</ContentPage>
